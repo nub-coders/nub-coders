@@ -4,7 +4,7 @@
 
 **Software Organization · Cloud Platforms & Developer Systems**
 
-*Building production cloud infrastructure, self-hosted developer platforms, and high-performance open-source tools.*
+*Self-hosted infrastructure, developer tools, and open-source systems.*
 
 <br />
 
@@ -34,8 +34,8 @@ Production-grade platforms and managed cloud services developed and operated by 
 
 | Platform | Description | Tech Stack | Status |
 | :--- | :--- | :--- | :--- |
-| [**Halvo**](https://halvo.nubcoders.com) | Application deployment platform with automated GitHub integration, real-time container monitoring, and a cyberpunk terminal interface. | `TypeScript` `Docker` `Node.js` `React` | [**Live App ↗**](https://halvo.nubcoders.com) |
-| [**NubMail**](https://mails.nubcoders.com) | Self-hosted email infrastructure with API-based delivery, domain management, IMAP/SMTP/POP3 support, and automated DNS-01 wildcard SSL. | `Docker` `Nginx` `SMTP` `Cloudflare` | [**Live App ↗**](https://mails.nubcoders.com) |
+| [**Postnuva**](https://postnuva.com) | Create team mailboxes on your own domain. Read mail in your browser or email client, and send messages from your apps through the API. | `SMTP` `IMAP` `POP3` `REST API` | [**Live App ↗**](https://postnuva.com) |
+| **App Orbit** | Hosting platform in development for teams that want to run Node.js apps on a single Linux server. | `Go` `Node.js` `Linux` `SQLite` | In Development |
 | [**Ytube API**](https://api.nubcoders.com) | High-performance media extraction & streaming REST API with token authentication, rate limiting, and automated SSL. | `Python` `yt-dlp` `Docker` `Nginx` | [**Live API ↗**](https://api.nubcoders.com) · [**GitHub ↗**](https://github.com/nub-coders/ytube_api) |
 
 ---
@@ -62,8 +62,8 @@ Our core stack for building resilient, high-throughput cloud software:
 | Domain | Technologies |
 | :--- | :--- |
 | **Frontend & UI** | ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) |
-| **Backend & Services** | ![NodeJS](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) |
-| **Data & Storage** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) |
+| **Backend & Services** | ![NodeJS](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white) ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) |
+| **Data & Storage** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) |
 | **DevOps & Cloud** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white) ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white) |
 
 </div>
@@ -72,7 +72,7 @@ Our core stack for building resilient, high-throughput cloud software:
 
 <p align="center">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=ts,react,nodejs,express,py,fastapi,docker,nginx,postgres,redis,githubactions,linux" alt="Tech Stack Icons" />
+    <img src="https://skillicons.dev/icons?i=ts,react,nodejs,express,go,py,fastapi,docker,nginx,postgres,sqlite,redis,githubactions,linux" alt="Tech Stack Icons" />
   </a>
 </p>
 
@@ -92,6 +92,34 @@ Our core stack for building resilient, high-throughput cloud software:
 
 <!-- GITHUB_STATS_START -->
 <!-- GITHUB_STATS_END -->
+
+---
+
+**💻 LOCAL DEVELOPMENT & DEPLOYMENT**
+
+Run the Nub Coders Hub web app locally (`http://localhost:8080`) or deploy it with Docker Compose:
+
+```bash
+npm ci
+cp .env.example .env
+npm run dev
+```
+
+| Script / Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start the local Express + Vite dev server on `http://localhost:8080` |
+| `npm run lint` | Run ESLint across the repository |
+| `npm run check` | Typecheck the client and server with `tsc` |
+| `npm test` | Run the Vitest unit and component test suite |
+| `npm run build` | Build the Vite frontend and bundle the Express server into `dist/` |
+| `npm start` | Serve the built production bundle from `dist/index.js` |
+| `docker compose up -d --build` | Build and run the container behind Traefik for `nubcoders.com` on port `8080` |
+
+Environment variables configured in `.env` (see [`.env.example`](.env.example)):
+
+- `EMAIL_API_URL`, `EMAIL_API_KEY`, `EMAIL_FROM`, `EMAIL_TO` — Contact form email delivery settings
+- `GITHUB_ORG` — GitHub organization override (defaults to `nub-coders`)
+- `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` — Optional Cloudflare Turnstile bot protection for the contact form (leave blank to disable)
 
 ---
 
