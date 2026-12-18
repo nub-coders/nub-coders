@@ -63,11 +63,11 @@ describe("redesigned home", () => {
     }
   });
 
-  test("uses the traditional shared logo in both brand links", () => {
+  test("uses the traditional shared logo in header brand link", () => {
     render(<Home />);
     const brandLinks = screen.getAllByRole("link", { name: /back to top/i })
       .filter((link) => /nub.coders/i.test(link.getAttribute("aria-label") ?? ""));
-    expect(brandLinks).toHaveLength(2);
+    expect(brandLinks).toHaveLength(1);
     for (const link of brandLinks) {
       const logo = link.querySelector("img");
       expect(logo).toHaveAttribute("src", "/logo.svg?v=traditional");

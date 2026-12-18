@@ -1,4 +1,5 @@
 .studio-section { padding-block: 112px; background: var(--soft-green); }
+.studio-section .eyebrow { color: #b64122; }
 .studio-heading { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; gap: 64px; margin-bottom: 64px; }
 .studio-title { max-width: 17ch; }
 .studio-story { min-width: 0; padding-top: 34px; }

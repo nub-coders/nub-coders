@@ -3,13 +3,8 @@
   overflow: visible;
 }
 
-.diagram-svg .diagram-layers {
-  outline: none;
-}
-
 .diagram-svg .diagram-part {
   cursor: grab;
-  outline: none;
   pointer-events: visiblePainted;
 }
 
