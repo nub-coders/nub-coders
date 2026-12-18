@@ -41,9 +41,9 @@ function renderNav() {
       <Nav />
       <main id="main">
         <a href="#somewhere">link behind the overlay</a>
+        <section id="work" />
         <section id="about" />
         <section id="tech" />
-        <section id="work" />
         <section id="contact" />
       </main>
       <footer>
@@ -123,7 +123,7 @@ describe("Nav mobile menu", () => {
     const user = userEvent.setup();
     renderNav();
     const toggle = await openMenu(user);
-    expect(screen.getByRole("link", { name: "about" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "work" })).toHaveFocus();
 
     toggle.focus();
     await user.tab();
@@ -205,16 +205,96 @@ describe("Nav links", () => {
     );
   });
 
-  test("renders decorative line bars on the three section links for the collapsed rail", () => {
+  test("renders section links in page order with line bars on the first three items", () => {
     renderNav();
 
-    for (const name of ["about", "stack", "work"]) {
+    const navLinks = screen
+      .getAllByRole("link")
+      .filter((link) => link.closest("#nav-menu"));
+    expect(navLinks.map((link) => link.textContent)).toEqual([
+      "work",
+      "about",
+      "stack",
+      "contact",
+    ]);
+
+    for (const name of ["work", "about", "stack"]) {
       const bar = screen.getByRole("link", { name }).querySelector(".header-line-bar");
       expect(bar).toHaveAttribute("aria-hidden", "true");
     }
 
     const contact = screen.getByRole("link", { name: "contact" });
     expect(contact.querySelector(".header-line-bar")).toBeNull();
+  });
+
+  test("tracks the visible section deterministically top-to-bottom from layout positions", () => {
+    const origScrollY = Object.getOwnPropertyDescriptor(window, "scrollY");
+    const origInnerHeight = Object.getOwnPropertyDescriptor(window, "innerHeight");
+    const origScrollHeight = Object.getOwnPropertyDescriptor(document.documentElement, "scrollHeight");
+    let currentScrollY = 0;
+
+    Object.defineProperty(window, "scrollY", { configurable: true, get: () => currentScrollY });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 900 });
+    Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, value: 3200 });
+
+    const offsets: Record<string, number> = {
+      work: 480,
+      about: 1200,
+      tech: 1850,
+      contact: 2500,
+    };
+
+    try {
+      const { container } = renderNav();
+      for (const [id, offsetTop] of Object.entries(offsets)) {
+        const el = container.querySelector<HTMLElement>(`#${id}`)!;
+        vi.spyOn(el, "getBoundingClientRect").mockImplementation(
+          () => ({ top: offsetTop - currentScrollY, height: 600 } as DOMRect),
+        );
+      }
+
+      // Upper hero/work region selects first bar ("work")
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+      expect(screen.getByRole("link", { name: "work" })).toHaveAttribute("aria-current", "location");
+
+      // Entering About moves highlight monotonically down to second bar ("about")
+      currentScrollY = 950;
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+      expect(screen.getByRole("link", { name: "about" })).toHaveAttribute("aria-current", "location");
+
+      // Entering Stack moves highlight down to third bar ("stack")
+      currentScrollY = 1600;
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+      expect(screen.getByRole("link", { name: "stack" })).toHaveAttribute("aria-current", "location");
+
+      // Near page bottom activates "contact"
+      currentScrollY = 2300;
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+      expect(screen.getByRole("link", { name: "contact" })).toHaveAttribute("aria-current", "location");
+
+      // Scrolling back up into upper section returns highlight cleanly to "work"
+      currentScrollY = 200;
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+      expect(screen.getByRole("link", { name: "work" })).toHaveAttribute("aria-current", "location");
+    } finally {
+      vi.restoreAllMocks();
+      if (origScrollY) Object.defineProperty(window, "scrollY", origScrollY);
+      else Reflect.deleteProperty(window, "scrollY");
+      if (origInnerHeight) Object.defineProperty(window, "innerHeight", origInnerHeight);
+      else Reflect.deleteProperty(window, "innerHeight");
+      if (origScrollHeight) Object.defineProperty(document.documentElement, "scrollHeight", origScrollHeight);
+      else Reflect.deleteProperty(document.documentElement, "scrollHeight");
+    }
   });
 
   test("stays hidden at top and bottom boundaries, reveals while scrolling mid-page, and hides after 1s", () => {

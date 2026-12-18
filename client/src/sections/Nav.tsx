@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "./landing.css";
 
 const NAV_LINKS = [
+  { id: "work", label: "work" },
   { id: "about", label: "about" },
   { id: "tech", label: "stack" },
-  { id: "work", label: "work" },
   { id: "contact", label: "contact" },
 ];
 
@@ -74,18 +74,59 @@ export default function Nav() {
     const sections = NAV_LINKS.map((link) => document.getElementById(link.id)).filter(
       (el): el is HTMLElement => Boolean(el),
     );
-    if (!sections.length || typeof IntersectionObserver === "undefined") return;
+    if (!sections.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const hasLayout = () =>
+      sections.some((section) => section.getBoundingClientRect().height > 0);
+
+    const syncActive = () => {
+      if (!hasLayout()) return;
+      const triggerY = window.innerHeight * 0.4;
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+
+      if (maxScroll > 0 && window.scrollY >= maxScroll - 24) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
+
+      let current = sections[0].id;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= triggerY) {
+          current = section.id;
+        }
+      }
+      setActive(current);
+    };
+
+    syncActive();
+    window.addEventListener("scroll", syncActive, { passive: true });
+    window.addEventListener("resize", syncActive, { passive: true });
+
+    let observer: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (hasLayout()) {
+            syncActive();
+            return;
+          }
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+      );
+      sections.forEach((section) => observer?.observe(section));
+    }
+
+    return () => {
+      window.removeEventListener("scroll", syncActive);
+      window.removeEventListener("resize", syncActive);
+      observer?.disconnect();
+    };
   }, []);
 
   useEffect(() => {
