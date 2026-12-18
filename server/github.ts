@@ -284,7 +284,6 @@ async function crawlGitHubStats(token?: string): Promise<GitHubStats> {
 
   // ── 1. Profile ─────────────────────────────────────────────────────────────
   let profileRes: Response | undefined;
-  let profile: any;
   let isUser = false;
 
   if (token) {
@@ -304,7 +303,7 @@ async function crawlGitHubStats(token?: string): Promise<GitHubStats> {
     if (status === 403) throw new Error("GitHub token lacks required scopes or rate limit reached.");
     throw new Error(`GitHub API error ${status} while fetching profile for ${org}.`);
   }
-  profile = await profileRes.json();
+  const profile = await profileRes.json();
 
   // ── 2. All repositories ────────────────────────────────────────────────────
   const reposUrl = isUser
