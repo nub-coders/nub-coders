@@ -1,0 +1,32 @@
+:root {
+  color-scheme: dark;
+  --paper: #0d1117;
+  --surface: #161a20;
+  --raised: #1c2430;
+  --ink: #f6f8fc;
+  --muted: #b1bccb;
+  --line: #323b48;
+  --edge: #68788f;
+  --accent: #8750fd;
+  --accent-hover: #b69aff;
+  --teal: #51dbb1;
+  --error: #ffa39c;
+  --violet-side: #6434ca;
+  --violet-top: #c4afff;
+  --teal-side: #177660;
+  --plate: #29384b;
+  --font-body: Archivo, Arial, sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 4px;
+  --gap: 24px;
+  --section: 48px;
+  --text-display: 80px;
+  --text-section: 52px;
+  --text-title: 24px;
+}
+@media (max-width: 1260px) { :root { --text-display: 64px; } }
+@media (max-width: 1080px) { :root { --text-display: 56px; --text-section: 44px; --section: 44px; } }
+@media (max-width: 767px) { :root { --text-display: 48px; --text-section: 36px; --section: 36px; --gap: 18px; } }
+@media (max-width: 399px) { :root { --text-display: 44px; } }
+@media (max-width: 359px) { :root { --text-display: 36px; } }

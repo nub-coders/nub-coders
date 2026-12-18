@@ -20,14 +20,14 @@ export default function AboutSection() {
       <div className="section-shell">
         <div className="studio-heading">
           <div>
-            <h2 className="eyebrow" id="about-title">About</h2>
+            <h2 className="section-title" id="about-title">About</h2>
             <p className="section-title studio-title">Independent roots. <br />Whole-stack thinking.</p>
           </div>
           <div className="studio-story">
             <p>
               We&apos;re <strong>Nub Coders</strong>, an independent software organization
               founded by <strong>Ankit Kumar</strong>. We turn complex problems into
-              clear, reliable systems — and stay close to every layer we build.
+              clear, reliable systems and stay close to every layer we build.
             </p>
             <p>
               From the interface to the infrastructure: containerized applications,
@@ -35,7 +35,7 @@ export default function AboutSection() {
               day a little easier. Real software, with ownership built in.
             </p>
             <a className="text-link" href="https://github.com/nub-coders" target="_blank" rel="noopener noreferrer">
-              Meet us through our code <span aria-hidden="true">↗</span>
+              Meet us through our code
             </a>
           </div>
         </div>

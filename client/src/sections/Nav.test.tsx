@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import Nav from "@/sections/Nav";
@@ -203,5 +203,90 @@ describe("Nav links", () => {
       "aria-current",
       "location",
     );
+  });
+
+  test("renders decorative line bars on the three section links for the collapsed rail", () => {
+    renderNav();
+
+    for (const name of ["about", "stack", "work"]) {
+      const bar = screen.getByRole("link", { name }).querySelector(".header-line-bar");
+      expect(bar).toHaveAttribute("aria-hidden", "true");
+    }
+
+    const contact = screen.getByRole("link", { name: "contact" });
+    expect(contact.querySelector(".header-line-bar")).toBeNull();
+  });
+
+  test("stays hidden at top and bottom boundaries, reveals while scrolling mid-page, and hides after 1s", () => {
+    const origScrollY = Object.getOwnPropertyDescriptor(window, "scrollY");
+    const origInnerHeight = Object.getOwnPropertyDescriptor(window, "innerHeight");
+    const origScrollHeight = Object.getOwnPropertyDescriptor(document.documentElement, "scrollHeight");
+    let currentScrollY = 0;
+
+    Object.defineProperty(window, "scrollY", { configurable: true, get: () => currentScrollY });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 800 });
+    Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, value: 2400 });
+    vi.useFakeTimers();
+
+    try {
+      renderNav();
+      const nav = document.getElementById("nav")!;
+      expect(nav).toHaveAttribute("data-scroll-visible", "false");
+
+      // Attempting to scroll up at top of page must keep navigation hidden
+      act(() => {
+        window.dispatchEvent(new WheelEvent("wheel", { deltaY: -40 }));
+        window.dispatchEvent(new Event("scroll"));
+      });
+      expect(nav).toHaveAttribute("data-scroll-visible", "false");
+
+      // Scrolling mid-page reveals navigation for 1s
+      currentScrollY = 400;
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+      expect(nav).toHaveAttribute("data-scroll-visible", "true");
+
+      act(() => {
+        vi.advanceTimersByTime(950);
+      });
+      expect(nav).toHaveAttribute("data-scroll-visible", "true");
+
+      act(() => {
+        vi.advanceTimersByTime(100);
+      });
+      expect(nav).toHaveAttribute("data-scroll-visible", "false");
+
+      // Attempting to scroll down at the very bottom (scrollY >= maxScroll - 2) must stay hidden
+      currentScrollY = 1600;
+      act(() => {
+        window.dispatchEvent(new WheelEvent("wheel", { deltaY: 40 }));
+        window.dispatchEvent(new Event("scroll"));
+      });
+      expect(nav).toHaveAttribute("data-scroll-visible", "false");
+
+      // Scrolling back up away from bottom reveals navigation and hover keeps it open
+      currentScrollY = 1200;
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+        fireEvent.mouseEnter(nav);
+        vi.advanceTimersByTime(1500);
+      });
+      expect(nav).toHaveAttribute("data-scroll-visible", "true");
+
+      act(() => {
+        fireEvent.mouseLeave(nav);
+        vi.advanceTimersByTime(1050);
+      });
+      expect(nav).toHaveAttribute("data-scroll-visible", "false");
+    } finally {
+      vi.useRealTimers();
+      if (origScrollY) Object.defineProperty(window, "scrollY", origScrollY);
+      else Reflect.deleteProperty(window, "scrollY");
+      if (origInnerHeight) Object.defineProperty(window, "innerHeight", origInnerHeight);
+      else Reflect.deleteProperty(window, "innerHeight");
+      if (origScrollHeight) Object.defineProperty(document.documentElement, "scrollHeight", origScrollHeight);
+      else Reflect.deleteProperty(document.documentElement, "scrollHeight");
+    }
   });
 });

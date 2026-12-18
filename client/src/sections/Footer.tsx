@@ -11,7 +11,6 @@ export default function Footer() {
       <div className="section-shell">
         <div className="footer-top">
           <div className="footer-about">
-            <p className="footer-kicker">Independent software engineering</p>
             <p className="footer-statement">Good software. <br />Built with care.</p>
             <p className="footer-description">
               Self-hosted infrastructure, developer platforms, and the tools that connect them.
@@ -36,7 +35,7 @@ export default function Footer() {
                 rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                 className="footer-link"
               >
-                {link.label}<span aria-hidden="true">↗</span>
+                {link.label}
               </a>
             ))}
           </nav>
@@ -48,7 +47,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span className="footer-copy">© {yearRange} Nub Coders · nubcoders.com</span>
+          <span className="footer-copy">© {yearRange} Nub Coders, nubcoders.com</span>
         </div>
       </div>
     </footer>

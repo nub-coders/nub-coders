@@ -11,7 +11,7 @@ export default function NowSection() {
     <section id="now" className="notes-section section-shell" aria-labelledby="now-title">
       <div className="notes-heading">
         <div>
-          <h2 className="eyebrow" id="now-title">Now</h2>
+          <h2 className="section-title" id="now-title">Now</h2>
           <p className="section-title">Always a work <br />in progress.</p>
         </div>
         <p className="section-intro">Better tools. Stronger systems. These are the ideas we&apos;re spending time on.</p>
@@ -23,7 +23,6 @@ export default function NowSection() {
               <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
                 <path d={symbols[index]} />
               </svg>
-              <span>On our desk</span>
             </div>
             <h3>{card.title}</h3>
             <p>{card.body}</p>

@@ -13,7 +13,6 @@ export default function TechStackSection() {
     <section id="tech" className="expertise-section" aria-labelledby="tech-title">
       <div className="section-shell expertise-layout">
         <header className="expertise-heading">
-          <p className="eyebrow">Engineering expertise</p>
           <h2 className="section-title" id="tech-title">Stack</h2>
           <p className="section-intro expertise-intro">
             The right tools for the work in front of us. From the first interface to the infrastructure behind it.
@@ -48,7 +47,7 @@ export default function TechStackSection() {
                           aria-label={`Open the official website for ${techLink.label}`}
                         >
                           <span>{technology}</span>
-                          <span className="expertise-link-arrow" aria-hidden="true">↗</span>
+
                         </a>
                       ) : <span className="expertise-tech-name">{technology}</span>}
                     </li>

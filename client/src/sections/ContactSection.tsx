@@ -130,7 +130,7 @@ export default function ContactSection() {
       <div className="section-shell">
         <div className="contact-panel">
           <div className="contact-copy">
-            <h2 className="contact-eyebrow" id="contact-title">Contact</h2>
+            <h2 className="section-title" id="contact-title">Contact</h2>
             <p className="contact-headline">Have something <span>in mind?</span></p>
             <p className="contact-intro">
               A system to build, a tool to rethink, or an idea worth exploring.
@@ -152,7 +152,7 @@ export default function ContactSection() {
                     className="contact-channel"
                   >
                     <span className="contact-channel-title">
-                      {item.label}<span aria-hidden="true">↗</span>
+                      {item.label}
                     </span>
                     <span className="contact-channel-value">{item.value}</span>
                   </a>
@@ -163,7 +163,6 @@ export default function ContactSection() {
 
           <form className="contact-form" id="contact-form" onSubmit={handleSubmit} aria-busy={isSubmitting} noValidate>
             <div className="contact-form-header">
-              <span className="contact-form-kicker">A new conversation</span>
               <h3 className="contact-form-title">Tell us about it.</h3>
               <p>Name, email, and message are required.</p>
             </div>
@@ -284,7 +283,11 @@ export default function ContactSection() {
               disabled={isSubmitting}
             >
               <span>{isSubmitting ? "Sending…" : "Send Message"}</span>
-              <span aria-hidden="true">{isSubmitting ? "···" : "↗"}</span>
+              <span className="button-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+                  <path d="M15.5 2.5L8.5 9.5M15.5 2.5L11 15.5L8.5 9.5L2.5 7L15.5 2.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
             </button>
             
             {showSuccess && (
@@ -295,7 +298,7 @@ export default function ContactSection() {
             
             {submitError && (
               <div className="contact-feedback contact-feedback-error" role="alert">
-                {submitError} — or email directly at{" "}
+                {submitError} Alternatively, email directly at{" "}
                 <a href="mailto:dev@nubcoders.com">dev@nubcoders.com</a>.
               </div>
             )}

@@ -16,7 +16,7 @@ export default function GitHubStatsSection() {
             {isLoading ? (
               <div className="skeleton" aria-hidden="true" />
             ) : data ? (
-              <div className="gh-profile-card">
+              <div className="gh-profile">
                 <a href={data.profileUrl} target="_blank" rel="noopener noreferrer" className="gh-profile-link">
                   <div className="gh-avatar-wrap">
                     <img
@@ -67,7 +67,7 @@ export default function GitHubStatsSection() {
         </div>
 
         {isError && !data && (
-          <p className="gh-error" role="alert">Couldn&apos;t reach GitHub right now — stats will refresh automatically.</p>
+          <p className="gh-error" role="alert">Couldn&apos;t reach GitHub right now. Stats will refresh automatically.</p>
         )}
       </div>
     </section>

@@ -23,7 +23,12 @@ export default function NotFound() {
               There&apos;s plenty to explore back home.
             </p>
             <Link href="/" className="notfound-home">
-              <span aria-hidden="true">←</span> Back home
+              <span className="button-icon button-icon-start" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+                  <path d="M3 8.5L9 3.5L15 8.5M4.5 7.5V14.5H13.5V7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>Back home</span>
             </Link>
           </div>
 

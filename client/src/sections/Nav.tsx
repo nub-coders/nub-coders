@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { BRAND_LOGO_URL } from "@/lib/brand";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./landing.css";
 
 const NAV_LINKS = [
@@ -12,12 +11,52 @@ const NAV_LINKS = [
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState<string>("");
+  const [navVisible, setNavVisible] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLElement>(null);
   const brandRef = useRef<HTMLAnchorElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
   const returnFocusRef = useRef<HTMLElement | null>(null);
+  const hideTimerRef = useRef<number | null>(null);
+  const navEngagedRef = useRef(false);
+
+  const clearHideTimer = useCallback(() => {
+    if (hideTimerRef.current !== null) {
+      window.clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleHide = useCallback(
+    (delay = 1000) => {
+      clearHideTimer();
+      if (navEngagedRef.current) return;
+      hideTimerRef.current = window.setTimeout(() => {
+        hideTimerRef.current = null;
+        setNavVisible(false);
+      }, delay);
+    },
+    [clearHideTimer],
+  );
+
+  useEffect(() => {
+    const onScroll = () => {
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      const y = window.scrollY;
+      if (y <= 0 || (maxScroll > 0 && y >= maxScroll - 2)) return;
+      setNavVisible(true);
+      scheduleHide(1000);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearHideTimer();
+    };
+  }, [clearHideTimer, scheduleHide]);
 
   useEffect(() => {
     // Keep this breakpoint in sync with landing.css. A hidden mobile panel
@@ -120,7 +159,6 @@ export default function Nav() {
           aria-label="nub-coders, back to top"
           onClick={closeMenu}
         >
-          <img className="header-mark" src={BRAND_LOGO_URL} alt="" width="36" height="36" />
           <span>Nub Coders<span className="header-brand-period">.</span></span>
         </a>
 
@@ -129,6 +167,26 @@ export default function Nav() {
           id="nav"
           className={`header-navigation${menuOpen ? " header-navigation-open" : ""}`}
           aria-label="Main navigation"
+          data-scroll-visible={navVisible ? "true" : "false"}
+          onMouseEnter={() => {
+            navEngagedRef.current = true;
+            clearHideTimer();
+            setNavVisible(true);
+          }}
+          onMouseLeave={() => {
+            navEngagedRef.current = false;
+            scheduleHide(1000);
+          }}
+          onFocus={() => {
+            navEngagedRef.current = true;
+            clearHideTimer();
+            setNavVisible(true);
+          }}
+          onBlur={(event) => {
+            if (menuRef.current?.contains(event.relatedTarget as Node | null)) return;
+            navEngagedRef.current = false;
+            scheduleHide(1000);
+          }}
         >
           <ul id="nav-menu" className="header-links">
             {NAV_LINKS.map((link) => (
@@ -139,11 +197,15 @@ export default function Nav() {
                   onClick={closeMenu}
                   aria-current={active === link.id ? "location" : undefined}
                 >
-                  {link.label}
+                  {link.id !== "contact" && <span className="header-line-bar" aria-hidden="true" />}
+                  <span className="header-link-text">{link.label}</span>
                   {link.id === "contact" && (
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path d="M3.5 12.5L12 4M4 4H12V12" stroke="currentColor" strokeWidth="1.5" />
-                    </svg>
+                    <span className="button-icon" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 18 18" fill="none">
+                        <path d="M3 5.5C3 4.67 3.67 4 4.5 4H10.5C11.33 4 12 4.67 12 5.5V9.5C12 10.33 11.33 11 10.5 11H6L3.5 13V11H4.5C3.67 11 3 10.33 3 9.5V5.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                        <path d="M12 7.5H13.5C14.33 7.5 15 8.17 15 9V12.5C15 13.33 14.33 14 13.5 14H12.5V15.5L10.5 14H8.5C7.85 14 7.3 13.58 7.09 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
                   )}
                 </a>
               </li>

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
@@ -16,65 +16,51 @@ describe("redesigned home", () => {
     }
   });
 
-  test("renders the work before the studio and makes titles real links", () => {
+  test("renders the work before the studio and links published apps", () => {
     render(<Home />);
-    const work = screen.getByRole("region", { name: "Selected Work" });
+    const work = screen.getByRole("region", { name: "Our Work" });
     const about = screen.getByRole("region", { name: "About" });
     expect(work.compareDocumentPosition(about) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     for (const project of projects) {
+      if (!project.liveUrl) continue;
       const titleLink = within(work).getByRole("link", { name: project.name });
       expect(titleLink).toHaveAttribute("href", project.liveUrl);
       expect(titleLink).toHaveAttribute("rel", "noopener noreferrer");
     }
   });
 
-  test("does not hide content behind scroll reveal or claim diagrams are live data", () => {
+  test("does not hide content behind scroll reveal or keep playground controls", () => {
     const { container } = render(<Home />);
     expect(container.querySelector(".reveal")).toBeNull();
-    expect(screen.getByText("Illustrative architecture")).toBeInTheDocument();
-    expect(screen.getAllByText("Concept")).toHaveLength(projects.length);
     expect(screen.getByRole("button", { name: /send message/i })).toBeEnabled();
   });
 
-  test("brings the last selected part above all artwork in each diagram without motion or reset buttons", () => {
+  test("omits SVG playground diagrams and motion controls across Hero and Work sections", () => {
     render(<Home />);
     expect(screen.queryByRole("button", { name: /pause motion|play motion|^reset$/i })).not.toBeInTheDocument();
-
-    for (const name of [
-      "Architecture playground", "Halvo playground", "NubMail playground",
-      "Nub Music Bot playground", "Ytube API playground",
-    ]) {
-      const diagram = screen.getByRole("group", { name });
-      const nodes = within(diagram).getAllByRole("button");
-      const first = nodes[0];
-      const last = nodes[nodes.length - 1];
-      const layers = first.parentElement!;
-      expect(diagram.lastElementChild).toBe(layers);
-      expect(layers).toHaveClass("diagram-layers");
-
-      fireEvent.click(first);
-      expect(layers.lastElementChild).toBe(first);
-      fireEvent.click(last);
-      expect(layers.lastElementChild).toBe(last);
-      expect(first).toHaveAttribute("aria-pressed", "false");
-      expect(last).toHaveAttribute("aria-pressed", "true");
-      expect(first).toHaveAttribute("transform", "translate(0 0)");
-      expect(last).toHaveAttribute("transform", "translate(0 0)");
-    }
+    expect(screen.queryByRole("group", { name: /playground/i })).not.toBeInTheDocument();
   });
 
-  test("uses the traditional shared logo in header brand link", () => {
+  test("keeps the header wordmark text-only and renders the custom inline NC mark in the hero", () => {
     render(<Home />);
     const brandLinks = screen.getAllByRole("link", { name: /back to top/i })
       .filter((link) => /nub.coders/i.test(link.getAttribute("aria-label") ?? ""));
     expect(brandLinks).toHaveLength(1);
-    for (const link of brandLinks) {
-      const logo = link.querySelector("img");
-      expect(logo).toHaveAttribute("src", "/logo.svg?v=traditional");
-      expect(logo).toHaveAttribute("alt", "");
-      expect(logo?.getAttribute("width")).toBe(logo?.getAttribute("height"));
-      expect(link).toHaveAttribute("href", "#main");
-    }
+    expect(brandLinks[0]).toHaveAttribute("href", "#main");
+    expect(brandLinks[0]).toHaveTextContent("Nub Coders.");
+    expect(brandLinks[0].querySelector("img")).toBeNull();
+
+    const heroSection = document.querySelector(".landing-hero");
+    expect(heroSection?.querySelector("img")).toBeNull();
+
+    const heroMark = document.querySelector<SVGSVGElement>(".landing-hero-nc");
+    expect(heroMark).not.toBeNull();
+    expect(heroMark).toHaveAttribute("aria-hidden", "true");
+    expect(heroMark).toHaveAttribute("viewBox", "0 0 364 208");
+    expect(heroMark?.querySelector(".landing-hero-nc-n")).toHaveAttribute("fill", "url(#hero-nc-n-grad)");
+    expect(heroMark?.querySelector(".landing-hero-nc-c")).toHaveAttribute("fill", "url(#hero-nc-c-grad)");
+    expect(heroMark?.querySelector('#hero-nc-n-grad stop[stop-color="#F8B60A"]')).not.toBeNull();
+    expect(heroMark?.querySelector('#hero-nc-c-grad stop[stop-color="#FCC924"]')).not.toBeNull();
   });
 });
 

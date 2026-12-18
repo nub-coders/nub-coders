@@ -1,64 +1,37 @@
-.studio-section { padding-block: 112px; background: var(--soft-green); }
-.studio-section .eyebrow { color: #b64122; }
-.studio-heading { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; gap: 64px; margin-bottom: 64px; }
-.studio-title { max-width: 17ch; }
-.studio-story { min-width: 0; padding-top: 34px; }
-.studio-story p { max-width: 54ch; color: var(--muted); font-size: 17px; line-height: 1.8; }
-.studio-story p + p { margin-top: 18px; }
-.studio-story strong { color: var(--ink); font-weight: 600; }
-.studio-story .text-link { margin-top: 18px; }
-.studio-principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 24px; }
-.studio-principle { padding-top: 24px; border-top: 1px solid #bbc7b4; }
-.studio-principle-symbol {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-  color: #50684d;
+/* Hallmark · systems index · theme: brand · redesign: full · shared scale in tokens.css */
+.studio-section, .notes-section { padding-block: var(--section); }
+.studio-section { background: var(--surface); color: var(--ink); }
+.studio-story a:active { color: var(--ink); }
+.studio-heading, .notes-section, .studio-principle, .notes-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap);
 }
-.studio-principle-symbol svg { width: 32px; height: 32px; }
-.studio-principle-symbol span { color: var(--muted); font: 11px var(--font-mono); }
-.studio-principle h3 { margin-bottom: 12px; font: 500 20px/1.3 var(--font-display); letter-spacing: -0.035em; }
-.studio-principle p { max-width: 28ch; color: var(--muted); font-size: 14px; line-height: 1.75; }
-
-.notes-section { padding-block: 100px 36px; }
-.notes-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 40px; }
-.notes-heading .section-intro { max-width: 370px; }
-.notes-heading .section-title { max-width: 15ch; }
-.notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; justify-items: start; gap: 24px; }
-.notes-card { align-self: start; width: 100%; max-width: 360px; border-top: 1px solid #b9c0b4; padding: 24px 0 16px; }
-.notes-card-top { display: flex; align-items: center; justify-content: space-between; color: var(--accent); margin-bottom: 26px; }
-.notes-card-top svg { width: 32px; height: 32px; }
-.notes-card-top span { color: var(--muted); font: 11px var(--font-mono); }
-.notes-card h3 { margin-bottom: 12px; font: 500 22px/1.25 var(--font-display); letter-spacing: -0.04em; }
-.notes-card p { color: var(--muted); font-size: 15px; line-height: 1.75; }
-
+.studio-title, .notes-heading .section-title, .contact-headline { margin-block: 10px 16px; font-size: 24px; line-height: 1.3; color: var(--teal); }
+.studio-story { color: var(--muted); font-size: 18px; max-width: 56ch; }
+.studio-story strong { color: var(--ink); }
+.studio-story p + p, .studio-story a { margin-top: 12px; }
+.studio-principles { margin-top: 28px; }
+.studio-principle, .notes-card { align-items: center; border-top: 1px solid var(--line); padding-block: 16px; }
+.studio-principle { grid-template-columns: 80px minmax(0, 4fr) minmax(0, 7fr); }
+.studio-principle-symbol, .notes-card-top { display: flex; align-items: center; gap: 12px; color: var(--accent-hover); }
+.studio-principle-symbol span { font: 14px var(--font-mono); }
+.studio-principle-symbol svg, .notes-card-top svg { width: 28px; }
+.studio-principle p, .notes-card p { color: var(--muted); }
+.notes-section { border-top: 1px solid var(--line); }
+.notes-heading .section-intro { max-width: 32ch; }
+.notes-card { grid-template-columns: 32px minmax(0, 1fr); gap: 12px 20px; }
+.notes-card p { grid-column: 2; max-width: 54ch; }
+.notes-card:first-child { padding-top: 0; border: 0; }
 .recovery-page { min-height: 100svh; display: grid; place-items: center; padding: clamp(20px, 4vw, 32px); background: var(--paper); }
-.recovery-card { width: fit-content; min-width: 0; max-width: min(100%, 540px); padding: 40px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.recovery-card .section-title { margin-bottom: 20px; font-size: clamp(28px, 4vw, 42px); }
+.recovery-card { width: fit-content; min-width: 0; max-width: min(100%, 540px); padding: 40px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.recovery-card .section-title { margin-bottom: 20px; font-size: 36px; }
 .recovery-card .button { margin-top: 28px; }
 
-@media (max-width: 959px) {
-  .studio-heading { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; }
-  .studio-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-  .notes-grid { gap: 20px; }
-}
+
 @media (max-width: 767px) {
-  .studio-section { padding-block: 64px; }
-  .studio-heading { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-bottom: 40px; }
-  .studio-story { padding-top: 0; }
-  .studio-story p { font-size: 16px; }
-  .studio-principles { gap: 28px 20px; }
-  .studio-principle h3 { font-size: 18px; }
-  .studio-principle-symbol { margin-bottom: 22px; }
-  .notes-section { padding-block: 64px 0; }
-  .notes-heading { display: block; margin-bottom: 32px; }
-  .notes-heading .section-intro { margin-top: 24px; }
-  .notes-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .notes-card { padding-bottom: 24px; }
-  .notes-card-top { margin-bottom: 20px; }
-  .recovery-card { padding: 24px; }
-}
-@media (max-width: 399px) {
-  .studio-principles { grid-template-columns: minmax(0, 1fr); }
+  .studio-heading, .notes-section { grid-template-columns: minmax(0, 1fr); }
+  .studio-principle { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .studio-story { font-size: 16px; }
+  .recovery-card { padding: 20px; }
 }

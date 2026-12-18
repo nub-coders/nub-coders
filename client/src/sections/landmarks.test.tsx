@@ -13,7 +13,7 @@ import TechStackSection from "@/sections/TechStackSection";
 const cases = [
   { name: "About", anchor: "about", render: () => <AboutSection /> },
   { name: "Stack", anchor: "tech", render: () => <TechStackSection /> },
-  { name: "Selected Work", anchor: "work", render: () => <ProjectsSection /> },
+  { name: "Our Work", anchor: "work", render: () => <ProjectsSection /> },
   { name: "Now", anchor: "now", render: () => <NowSection /> },
   { name: "Contact", anchor: "contact", render: () => <ContactSection /> },
 ];

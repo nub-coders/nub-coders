@@ -1,3 +1,5 @@
+/* Hallmark · systems index · theme: brand · redesign: full · interactive architecture layers */
+/* Hallmark · dismissed 28a · GitHub profile image is not mounted on the homepage; the header logo is preloaded */
 .diagram-svg {
   touch-action: none;
   overflow: visible;
@@ -34,7 +36,7 @@
 .diagram-svg .diagram-api-scan {
   pointer-events: none;
   animation-delay: var(--diagram-delay, 0s);
-  animation-iteration-count: infinite;
+  animation-iteration-count: 1;
   animation-timing-function: linear;
   animation-play-state: paused;
 }
@@ -84,7 +86,6 @@
 }
 
 .diagram-svg .diagram-mail-letter {
-  opacity: 0;
   transform: translateY(8px);
   animation-name: diagram-mail-letter;
   animation-duration: 3.8s;
@@ -103,7 +104,7 @@
   transform-box: fill-box;
   transform-origin: center;
   animation-name: diagram-record;
-  animation-duration: 12s;
+  animation-duration: 4s;
 }
 
 .diagram-svg .diagram-api-scan {
@@ -169,7 +170,142 @@
   .diagram-svg .diagram-mail-letter,
   .diagram-svg .diagram-playhead,
   .diagram-svg .diagram-record,
-  .diagram-svg .diagram-api-scan {
+  .diagram-svg .diagram-api-scan,
+  .diagram-svg .orbit-cube-pulse,
+  .diagram-svg .orbit-spin-arc,
+  .diagram-svg .orbit-rail-fill,
+  .diagram-svg .orbit-queued,
+  .diagram-svg .orbit-working,
+  .diagram-svg .orbit-done,
+  .diagram-svg .orbit-label {
     animation: none !important;
   }
+  .orbit-live-svg .orbit-done { opacity: 1 !important; }
+  .orbit-live-svg .orbit-working,
+  .orbit-live-svg .orbit-queued { opacity: 0 !important; }
+  .orbit-live-svg .orbit-rail-fill { stroke-dashoffset: 0 !important; }
+}
+
+/* App Orbit borderless Git Stream + Live Cycle */
+.orbit-live-svg .diagram-part {
+  transition: filter 160ms ease;
+}
+.orbit-live-svg .diagram-part:hover {
+  filter: brightness(1.14);
+}
+.orbit-live-svg .diagram-packet {
+  animation-iteration-count: infinite;
+}
+.orbit-live-svg .orbit-packet-teal .diagram-packet {
+  stroke: var(--teal);
+}
+.orbit-cube-pulse {
+  pointer-events: none;
+  opacity: 0.9;
+  animation: orbit-pulse 3.4s ease-in-out infinite;
+  animation-delay: var(--diagram-delay, 0s);
+  animation-play-state: paused;
+}
+.orbit-done { opacity: 1; }
+.orbit-working,
+.orbit-queued { opacity: 0; }
+.orbit-rail-fill {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+.orbit-spin-arc {
+  stroke-dasharray: 22 48;
+  animation: orbit-spin 0.9s linear infinite;
+  animation-play-state: paused;
+}
+
+.orbit-live-svg[data-playing="true"] .orbit-cube-pulse,
+.orbit-live-svg[data-playing="true"] .orbit-spin-arc {
+  animation-play-state: running;
+}
+.orbit-live-svg[data-playing="true"] .orbit-rail-fill {
+  animation: orbit-rail 6s linear infinite;
+}
+.orbit-live-svg[data-playing="true"] .orbit-stage-1 .orbit-working { animation: orbit-s1-work 6s linear infinite; }
+.orbit-live-svg[data-playing="true"] .orbit-stage-1 .orbit-done { animation: orbit-s1-done 6s linear infinite; }
+.orbit-live-svg[data-playing="true"] .orbit-stage-2 .orbit-queued { animation: orbit-s2-queue 6s linear infinite; }
+.orbit-live-svg[data-playing="true"] .orbit-stage-2 .orbit-working { animation: orbit-s2-work 6s linear infinite; }
+.orbit-live-svg[data-playing="true"] .orbit-stage-2 .orbit-done { animation: orbit-s2-done 6s linear infinite; }
+.orbit-live-svg[data-playing="true"] .orbit-stage-3 .orbit-queued { animation: orbit-s3-queue 6s linear infinite; }
+.orbit-live-svg[data-playing="true"] .orbit-stage-3 .orbit-working { animation: orbit-s3-work 6s linear infinite; }
+.orbit-live-svg[data-playing="true"] .orbit-stage-3 .orbit-done { animation: orbit-s3-done 6s linear infinite; }
+.orbit-live-svg[data-playing="true"] .orbit-label-1 { animation: orbit-lbl-1 6s linear infinite; }
+.orbit-live-svg[data-playing="true"] .orbit-label-2 { animation: orbit-lbl-2 6s linear infinite; }
+.orbit-live-svg[data-playing="true"] .orbit-label-3 { animation: orbit-lbl-3 6s linear infinite; }
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-pulse {
+  0%, 25% { opacity: 1; }
+  60%, 100% { opacity: 0.35; }
+}
+@keyframes orbit-rail {
+  0%, 10% { stroke-dashoffset: 100; }
+  24%, 34% { stroke-dashoffset: 50; }
+  49%, 96% { stroke-dashoffset: 0; }
+  98%, 100% { stroke-dashoffset: 100; }
+}
+@keyframes orbit-s1-work {
+  0%, 22% { opacity: 1; }
+  24%, 96% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+@keyframes orbit-s1-done {
+  0%, 22% { opacity: 0; }
+  24%, 96% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+@keyframes orbit-s2-queue {
+  0%, 22% { opacity: 1; }
+  24%, 96% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+@keyframes orbit-s2-work {
+  0%, 22% { opacity: 0; }
+  24%, 47% { opacity: 1; }
+  49%, 100% { opacity: 0; }
+}
+@keyframes orbit-s2-done {
+  0%, 47% { opacity: 0; }
+  49%, 96% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+@keyframes orbit-s3-queue {
+  0%, 47% { opacity: 1; }
+  49%, 96% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+@keyframes orbit-s3-work {
+  0%, 47% { opacity: 0; }
+  49%, 72% { opacity: 1; }
+  74%, 100% { opacity: 0; }
+}
+@keyframes orbit-s3-done {
+  0%, 72% { opacity: 0; }
+  74%, 96% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+@keyframes orbit-lbl-1 {
+  0%, 22% { fill: var(--ink); }
+  24%, 96% { fill: var(--teal); }
+  98%, 100% { fill: var(--ink); }
+}
+@keyframes orbit-lbl-2 {
+  0%, 22% { fill: var(--muted); }
+  24%, 47% { fill: var(--ink); }
+  49%, 96% { fill: var(--teal); }
+  98%, 100% { fill: var(--muted); }
+}
+@keyframes orbit-lbl-3 {
+  0%, 47% { fill: var(--muted); }
+  49%, 72% { fill: var(--ink); }
+  74%, 96% { fill: var(--teal); }
+  98%, 100% { fill: var(--muted); }
 }
