@@ -1,4 +1,4 @@
-name: CI
+name: CI and deploy to paisa
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   verify:
@@ -27,3 +27,30 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+
+  deploy:
+    name: Deploy to paisa
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: paisa
+    concurrency:
+      group: deploy-nubcoders
+      cancel-in-progress: false
+    steps:
+      - name: Deploy the checked commit over SSH
+        env:
+          PAISA_HOST: ${{ vars.PAISA_HOST }}
+          PAISA_KNOWN_HOSTS: ${{ vars.PAISA_KNOWN_HOSTS }}
+          PAISA_SSH_KEY: ${{ secrets.PAISA_SSH_KEY }}
+          DEPLOY_SHA: ${{ github.sha }}
+        run: |
+          test -n "$PAISA_HOST" && test -n "$PAISA_KNOWN_HOSTS" && test -n "$PAISA_SSH_KEY"
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$PAISA_SSH_KEY" > ~/.ssh/paisa
+          printf '%s\n' "$PAISA_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -T -i ~/.ssh/paisa -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
+            "root@$PAISA_HOST" "$DEPLOY_SHA"
