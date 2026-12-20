@@ -20,4 +20,18 @@ describe("ProjectsSection", () => {
     expect(within(screen.getByRole("list", { name: "App Orbit technologies" })).getByText("Go")).toBeInTheDocument();
     expect(within(screen.getByRole("list", { name: "Postnuva technologies" })).getByText("SMTP")).toBeInTheDocument();
   });
+
+  test("renders status badges, key capabilities, and technical specs for both products", () => {
+    render(<ProjectsSection />);
+    expect(screen.getByText("In Development")).toBeInTheDocument();
+    expect(screen.getByText("Live Product")).toBeInTheDocument();
+    expect(screen.getByText("Single Linux host")).toBeInTheDocument();
+    expect(screen.getByText("SMTP · IMAP · POP3")).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("list", { name: "App Orbit key capabilities" })).getAllByRole("listitem"),
+    ).toHaveLength(3);
+    expect(
+      within(screen.getByRole("list", { name: "Postnuva key capabilities" })).getAllByRole("listitem"),
+    ).toHaveLength(3);
+  });
 });

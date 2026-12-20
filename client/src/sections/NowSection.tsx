@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { gsap, useGSAP, prefersReducedMotion, prepStrokeDraw, MOTION_EASE } from "@/lib/gsap";
 import { focusCards } from "@/data/focusCards";
 
 const symbols = [
@@ -7,8 +9,65 @@ const symbols = [
 ];
 
 export default function NowSection() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    if (prefersReducedMotion()) return;
+
+    gsap.from(".notes-heading > div > *, .notes-heading > .section-intro", {
+      y: 24,
+      autoAlpha: 0,
+      duration: 0.75,
+      stagger: 0.09,
+      ease: MOTION_EASE,
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: ".notes-heading",
+        start: "top 85%",
+        toggleActions: "play none none none",
+        fastScrollEnd: true,
+      },
+    });
+
+    const paths = prepStrokeDraw(
+      gsap.utils.toArray<SVGPathElement>(".notes-card-top svg path"),
+    );
+
+    const cardsTimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".notes-grid",
+        start: "top 85%",
+        toggleActions: "play none none none",
+        fastScrollEnd: true,
+      },
+    });
+
+    cardsTimeline.from(".notes-card", {
+      y: 32,
+      autoAlpha: 0,
+      duration: 0.8,
+      stagger: 0.12,
+      ease: MOTION_EASE,
+      clearProps: "transform",
+    });
+
+    if (paths.length) {
+      cardsTimeline.to(
+        paths,
+        {
+          strokeDashoffset: 0,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: "power2.out",
+          clearProps: "strokeDasharray,strokeDashoffset",
+        },
+        "<0.1",
+      );
+    }
+  }, { scope: root });
+
   return (
-    <section id="now" className="notes-section section-shell" aria-labelledby="now-title">
+    <section ref={root} id="now" className="notes-section section-shell" aria-labelledby="now-title">
       <div className="notes-heading">
         <div>
           <h2 className="section-title" id="now-title">Now</h2>

@@ -1,4 +1,6 @@
 import { useCallback, useRef, useState } from "react";
+import { gsap, useGSAP, prefersReducedMotion, MOTION_EASE, MOTION_EASE_SOFT } from "@/lib/gsap";
+import { Button } from "@/components/ui/button";
 import Turnstile, { type TurnstileHandle } from "@/components/Turnstile";
 import { appConfig } from "@/lib/appConfig";
 import { contactLinks } from "@/data/contactLinks";
@@ -25,8 +27,67 @@ export default function ContactSection() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [verificationError, setVerificationError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const root = useRef<HTMLElement>(null);
   const turnstileRef = useRef<TurnstileHandle>(null);
   const verificationRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (prefersReducedMotion()) return;
+
+    const panelTimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".contact-panel",
+        start: "top 86%",
+        toggleActions: "play none none none",
+        fastScrollEnd: true,
+      },
+    });
+
+    panelTimeline
+      .from(".contact-copy > *:not(.contact-direct)", {
+        y: 22,
+        autoAlpha: 0,
+        duration: 0.7,
+        stagger: 0.07,
+        ease: MOTION_EASE,
+        clearProps: "transform",
+      })
+      .from(
+        ".contact-direct-title, .contact-channel",
+        {
+          y: 16,
+          autoAlpha: 0,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: MOTION_EASE_SOFT,
+          clearProps: "transform",
+        },
+        "<0.18",
+      )
+      .from(
+        ".contact-form",
+        {
+          y: 26,
+          autoAlpha: 0,
+          duration: 0.75,
+          ease: MOTION_EASE,
+          clearProps: "transform",
+        },
+        0.12,
+      )
+      .from(
+        ".contact-form-header, .contact-field-pair, .contact-form > .contact-field, .contact-submit",
+        {
+          y: 14,
+          autoAlpha: 0,
+          duration: 0.45,
+          stagger: 0.05,
+          ease: MOTION_EASE_SOFT,
+          clearProps: "transform,opacity,visibility",
+        },
+        0.22,
+      );
+  }, { scope: root });
 
   const handleTurnstileToken = useCallback((token: string | null) => {
     setTurnstileToken(token);
@@ -126,7 +187,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="contact-section" id="contact" aria-labelledby="contact-title">
+    <section ref={root} className="contact-section" id="contact" aria-labelledby="contact-title">
       <div className="section-shell">
         <div className="contact-panel">
           <div className="contact-copy">
@@ -276,7 +337,7 @@ export default function ContactSection() {
               </div>
             )}
 
-            <button
+            <Button
               type="submit"
               className="contact-submit"
               id="cf-btn"
@@ -288,7 +349,7 @@ export default function ContactSection() {
                   <path d="M15.5 2.5L8.5 9.5M15.5 2.5L11 15.5L8.5 9.5L2.5 7L15.5 2.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-            </button>
+            </Button>
             
             {showSuccess && (
               <div className="contact-feedback contact-feedback-success" role="status">

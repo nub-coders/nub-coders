@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import "./portfolio.css";
 import Nav from "@/sections/Nav";
 import HeroSection from "@/sections/HeroSection";
@@ -9,6 +11,12 @@ import ContactSection from "@/sections/ContactSection";
 import Footer from "@/sections/Footer";
 
 export default function Home() {
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+  }, []);
+
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>

@@ -118,7 +118,6 @@ npm run dev
 Environment variables configured in `.env` (see [`.env.example`](.env.example)):
 
 - `EMAIL_API_URL`, `EMAIL_API_KEY`, `EMAIL_FROM`, `EMAIL_TO` — Contact form email delivery settings
-- `GITHUB_ORG` — GitHub organization override (defaults to `nub-coders`)
 - `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` — Optional Cloudflare Turnstile bot protection for the contact form (leave blank to disable)
 
 ---

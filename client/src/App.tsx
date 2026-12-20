@@ -1,3 +1,5 @@
+import { LenisProvider } from "@/components/LenisProvider";
+import { MotionConfig } from "motion/react";
 import { Route, Switch } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./lib/queryClient";
@@ -20,14 +22,18 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="app-shell">
-        <div className="scroll-progress"></div>
-        <div className="app-content">
-          <ErrorBoundary>
-            <Router />
-          </ErrorBoundary>
-        </div>
-      </div>
+      <MotionConfig reducedMotion="user">
+        <LenisProvider>
+          <div className="app-shell">
+            <div className="scroll-progress"></div>
+            <div className="app-content">
+              <ErrorBoundary>
+                <Router />
+              </ErrorBoundary>
+            </div>
+          </div>
+        </LenisProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

@@ -23,4 +23,9 @@ describe("Footer", () => {
       }
     }
   });
+
+  test("omits the Explore navigation column", () => {
+    render(<Footer />);
+    expect(screen.queryByRole("navigation", { name: /explore/i })).not.toBeInTheDocument();
+  });
 });

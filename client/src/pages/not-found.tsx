@@ -38,8 +38,8 @@ export default function NotFound() {
             <svg className="notfound-route-drawing" viewBox="0 0 400 170" fill="none">
               <path d="M32 30h267c28 0 45 17 45 42s-17 42-45 42H87" stroke="currentColor" strokeWidth="2" />
               <path d="m108 96-22 18 22 18" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
-              <circle cx="32" cy="30" r="8" fill="var(--accent, #bc4424)" />
-              <path d="m26 107 19-16 19 16v32H26v-32Z" fill="var(--paper, #f7f7f2)" stroke="currentColor" strokeWidth="2" />
+              <circle cx="32" cy="30" r="8" fill="var(--accent)" />
+              <path d="m26 107 19-16 19 16v32H26v-32Z" fill="var(--paper)" stroke="currentColor" strokeWidth="2" />
               <path d="M39 139v-17h12v17" stroke="currentColor" strokeWidth="2" />
             </svg>
             <p className="notfound-route-caption">Every good route starts somewhere.</p>

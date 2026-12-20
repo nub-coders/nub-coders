@@ -1,9 +1,10 @@
 /* Hallmark · shape: systems index · genre: modern-minimal · theme: brand · redesign: full
- * paper: #0d1117 · accent: #8750fd · display: Archivo · body: Archivo · hero: Settled · nav: edge-aligned · footer: colophon · signature: interactive architecture layers
- * axes: dark/grotesk-heavy/chromatic-violet · posture: restrained · v2.0.0 */
+ * paper: secondary · accent: primary · display: Archivo · body: Archivo · hero: Settled · nav: edge-aligned · footer: colophon · signature: interactive architecture layers
+ * axes: dark/grotesk-heavy/monochrome · posture: restrained · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, replaced the project grid with full-width schematic rows */
 @import './pages/tokens.css';
 @import './pages/base.css';
+@tailwind utilities;
 
 .app-shell { min-height: 100vh; }
 .scroll-progress {
@@ -59,22 +60,22 @@
   margin-inline-end: 0;
 }
 .button:active { transform: translateY(1px); }
-.button-primary, .contact-submit { background: var(--ink); color: var(--paper); border-color: #ffffff; }
+.button-primary, .contact-submit { background: var(--ink); color: var(--paper); border-color: var(--primary); }
 .contact-submit:disabled { border-color: var(--line); }
 .button-primary:hover, .contact-submit:hover:enabled {
-  background: #ffffff;
-  color: var(--paper);
-  border-color: #ffffff;
-  box-shadow: 0 6px 18px -6px rgba(246, 248, 252, 0.35);
+  background: var(--primary);
+  color: var(--secondary);
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--primary) 35%, transparent);
 }
 .button-primary:hover .button-icon, .contact-submit:hover:enabled .button-icon {
-  color: #7b42f6;
+  color: var(--secondary);
   transform: scale(1.08);
 }
-.button-secondary { background: transparent; color: var(--ink); border-color: #3d4859; }
+.button-secondary { background: transparent; color: var(--ink); border-color: var(--line); }
 .button-secondary:hover { background: var(--raised); border-color: var(--accent); color: var(--ink); }
-.button-secondary:hover .button-icon { color: var(--teal); transform: scale(1.08); }
-.text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--teal); }
+.button-secondary:hover .button-icon { color: var(--primary); transform: scale(1.08); }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); }
 .sr-only {
   position: absolute;
   width: 1px;

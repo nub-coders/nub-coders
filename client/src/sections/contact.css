@@ -29,7 +29,7 @@
 .contact-submit:active:enabled { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) { .header-toggle-line { transition: none; } }
 .footer-section { padding-block: 32px 20px; }
-.footer-top { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); }
+.footer-top { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .footer-statement { font-size: 32px; line-height: 1.1; font-weight: 700; margin-bottom: 12px; }
 .footer-nav { display: flex; flex-direction: column; align-items: start; }
 .footer-nav-title { font-size: 18px; margin-bottom: 8px; }
@@ -42,8 +42,7 @@
 @media (max-width: 960px) { .contact-panel { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 @media (max-width: 639px) {
   .contact-field-pair { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer-about { grid-column: 1 / -1; }
+  .footer-top { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 389px) { .contact-channels { grid-template-columns: minmax(0, 1fr); } }
 .notfound-page a:focus-visible {
@@ -143,7 +142,7 @@
   min-height: 34px;
   margin-top: 32px;
   padding: var(--button-py) var(--button-px);
-  border: 1px solid #ffffff;
+  border: 1px solid var(--primary);
   border-radius: 6px;
   background: var(--ink);
   color: var(--paper);
@@ -155,14 +154,14 @@
 }
 
 .notfound-home:hover {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: var(--paper);
-  box-shadow: 0 6px 18px -6px rgba(246, 248, 252, 0.35);
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--secondary);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--primary) 35%, transparent);
 }
 
 .notfound-home:hover .button-icon {
-  color: #7b42f6;
+  color: var(--secondary);
   transform: scale(1.08);
 }
 

@@ -280,7 +280,7 @@ let inflight: Promise<GitHubStats> | null = null;
  */
 async function crawlGitHubStats(token?: string): Promise<GitHubStats> {
   const hdrs = authHeaders(token);
-  const org = process.env.GITHUB_ORG || "nub-coders";
+  const org = "nub-coders";
 
   // ── 1. Profile ─────────────────────────────────────────────────────────────
   let profileRes: Response | undefined;

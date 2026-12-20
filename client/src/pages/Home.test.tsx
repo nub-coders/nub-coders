@@ -5,15 +5,15 @@ import NotFound from "@/pages/not-found";
 import { projects } from "@/data/projects";
 
 describe("redesigned home", () => {
-  test("offers work and contact actions with actual section targets", () => {
+  test("renders the hero heading and skip link without redundant hero CTA buttons", () => {
     render(<Home />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Built with care.");
-    for (const name of ["Explore our work", "Let’s talk", "Skip to content"]) {
-      const href = screen.getByRole("link", { name }).getAttribute("href");
-      expect(href?.startsWith("#")).toBe(true);
-      expect(document.getElementById(href!.slice(1))).not.toBeNull();
-    }
+    const skipHref = screen.getByRole("link", { name: "Skip to content" }).getAttribute("href");
+    expect(skipHref).toBe("#main");
+    expect(document.getElementById(skipHref!.slice(1))).not.toBeNull();
+    expect(screen.queryByRole("link", { name: /explore our work/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /let[’']s talk/i })).not.toBeInTheDocument();
   });
 
   test("renders the work before the studio and links published apps", () => {
@@ -55,12 +55,13 @@ describe("redesigned home", () => {
 
     const heroMark = document.querySelector<SVGSVGElement>(".landing-hero-nc");
     expect(heroMark).not.toBeNull();
-    expect(heroMark).toHaveAttribute("aria-hidden", "true");
+    expect(heroMark?.closest(".landing-hero-mark-wrap")).toHaveAttribute("aria-hidden", "true");
     expect(heroMark).toHaveAttribute("viewBox", "0 0 364 208");
     expect(heroMark?.querySelector(".landing-hero-nc-n")).toHaveAttribute("fill", "url(#hero-nc-n-grad)");
     expect(heroMark?.querySelector(".landing-hero-nc-c")).toHaveAttribute("fill", "url(#hero-nc-c-grad)");
-    expect(heroMark?.querySelector('#hero-nc-n-grad stop[stop-color="#F8B60A"]')).not.toBeNull();
-    expect(heroMark?.querySelector('#hero-nc-c-grad stop[stop-color="#FCC924"]')).not.toBeNull();
+    const gradientStops = heroMark?.querySelectorAll("stop");
+    expect(Array.from(gradientStops ?? []).map((stop) => stop.getAttribute("stop-color")))
+      .toEqual(Array(6).fill("var(--primary)"));
   });
 });
 
