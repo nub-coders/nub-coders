@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
+import { prefersReducedMotion, scheduleScrollTriggerRefresh } from "@/lib/gsap";
 import "./portfolio.css";
 import Nav from "@/sections/Nav";
 import HeroSection from "@/sections/HeroSection";
@@ -13,8 +13,7 @@ import Footer from "@/sections/Footer";
 export default function Home() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    ScrollTrigger.sort();
-    ScrollTrigger.refresh();
+    scheduleScrollTriggerRefresh();
   }, []);
 
   return (

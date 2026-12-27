@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion, prepStrokeDraw, MOTION_EASE, MOTION_EASE_SOFT } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, prepStrokeDraw, scheduleScrollTriggerRefresh, MOTION_EASE, MOTION_EASE_SOFT } from "@/lib/gsap";
 import { projects } from "@/data/projects";
 import { getTechLink } from "@/data/techStack";
 import type { ProjectSignature } from "@/data/types";
@@ -84,6 +84,7 @@ export default function ProjectsSection() {
           scrub: 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          refreshPriority: 3,
           onUpdate: (self) => {
             const idx = self.progress >= 0.48 ? 1 : 0;
             railItems.forEach((item, i) => {
@@ -153,8 +154,11 @@ export default function ProjectsSection() {
       // Hold the final frame so Postnuva remains settled before unpinning.
       scrubTimeline.to({}, { duration: 0.32 }, 0.68);
 
+      scheduleScrollTriggerRefresh();
+
       return () => {
         delete section.dataset.pinned;
+        scheduleScrollTriggerRefresh();
       };
     });
 

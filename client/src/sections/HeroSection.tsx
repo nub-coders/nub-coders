@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion, MOTION_EASE, MOTION_EASE_SOFT } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, scheduleScrollTriggerRefresh, MOTION_EASE, MOTION_EASE_SOFT } from "@/lib/gsap";
 import "./landing.css";
 
 const gridCells = Array.from({ length: 32 }, (_, index) => index);
@@ -107,6 +107,7 @@ export default function HeroSection() {
           scrub: 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          refreshPriority: 4,
           onUpdate: (self) => {
             scrubProgress = self.progress;
           },
@@ -170,9 +171,12 @@ export default function HeroSection() {
           0.4,
         );
 
+      scheduleScrollTriggerRefresh();
+
       return () => {
         scrubProgress = 0;
         delete section.dataset.pinned;
+        scheduleScrollTriggerRefresh();
       };
     });
 
@@ -262,7 +266,7 @@ export default function HeroSection() {
               ))}
             </div>
             <span className="landing-grid-label landing-grid-label-top">SELF-HOSTED / 001</span>
-            <span className="landing-grid-label landing-grid-label-bottom">OPEN SOURCE / ALWAYS</span>
+            <span className="landing-grid-label landing-grid-label-bottom">PRODUCTION / 002</span>
             <svg
               className="landing-hero-nc"
               viewBox="0 0 364 208"

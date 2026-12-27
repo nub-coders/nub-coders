@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
-import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, ScrollTrigger, prefersReducedMotion, scheduleScrollTriggerRefresh } from "@/lib/gsap";
 
 function LenisScrollTriggerSync() {
   useLenis(() => {
@@ -25,7 +25,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     gsap.ticker.lagSmoothing(0);
 
     document.fonts?.ready.then(() => {
-      if (!cancelled) ScrollTrigger.refresh();
+      if (!cancelled) scheduleScrollTriggerRefresh();
     });
 
     return () => {

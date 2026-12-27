@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion, prepStrokeDraw, MOTION_EASE, MOTION_EASE_SOFT } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, prepStrokeDraw, scheduleScrollTriggerRefresh, MOTION_EASE, MOTION_EASE_SOFT } from "@/lib/gsap";
 import { principles } from "@/data/principles";
 
 function PrincipleSymbol({ index }: { index: number }) {
@@ -140,11 +140,15 @@ export default function AboutSection() {
           scrub: 1.35,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          refreshPriority: 2,
         },
       });
 
+      scheduleScrollTriggerRefresh();
+
       return () => {
         delete section.dataset.pinned;
+        scheduleScrollTriggerRefresh();
       };
     });
 

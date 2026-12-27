@@ -10,6 +10,27 @@ if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
 
 export { gsap, ScrollTrigger, useGSAP };
 
+let refreshRafId: number | null = null;
+
+export function scheduleScrollTriggerRefresh(): void {
+  if (
+    typeof window === "undefined" ||
+    typeof requestAnimationFrame !== "function" ||
+    prefersReducedMotion()
+  ) {
+    return;
+  }
+  if (refreshRafId !== null && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(refreshRafId);
+  }
+  refreshRafId = requestAnimationFrame(() => {
+    refreshRafId = null;
+    if (prefersReducedMotion()) return;
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+  });
+}
+
 export const MOTION_EASE = "expo.out";
 export const MOTION_EASE_SOFT = "power3.out";
 

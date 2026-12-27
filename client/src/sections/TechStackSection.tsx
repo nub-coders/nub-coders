@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion, MOTION_EASE, MOTION_EASE_SOFT } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, scheduleScrollTriggerRefresh, MOTION_EASE, MOTION_EASE_SOFT } from "@/lib/gsap";
 import { techCategories, getTechLink } from "@/data/techStack";
 import "./work.css";
 
@@ -67,6 +67,7 @@ export default function TechStackSection() {
           scrub: 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          refreshPriority: 1,
           onUpdate: (self) => {
             const idx = Math.min(rows.length - 1, Math.floor(self.progress * rows.length));
             if (counterRef.current) counterRef.current.textContent = `0${idx + 1} / 0${rows.length}`;
@@ -108,8 +109,11 @@ export default function TechStackSection() {
         }
       }
 
+      scheduleScrollTriggerRefresh();
+
       return () => {
         delete section.dataset.pinned;
+        scheduleScrollTriggerRefresh();
       };
     });
 
